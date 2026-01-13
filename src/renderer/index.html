@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VideoClipper Pro</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <i class="fas fa-cut"></i>
+        <span>VideoClipper Pro</span>
+      </div>
+      <div class="status-indicator" id="statusIndicator">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Ready</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Tab Navigation -->
+      <div class="tabs">
+        <button class="tab active" data-tab="youtube">
+          <i class="fab fa-youtube"></i> YouTube
+        </button>
+        <button class="tab" data-tab="local">
+          <i class="fas fa-file-video"></i> Local Video
+        </button>
+        <button class="tab" data-tab="settings">
+          <i class="fas fa-cog"></i> Settings
+        </button>
+      </div>
+
+      <!-- Tab Content -->
+      <div class="tab-content">
+        <!-- YouTube Tab -->
+        <div class="tab-pane active" id="youtube-tab">
+          <div class="youtube-container">
+            <div class="input-group">
+              <label for="youtubeUrl"><i class="fab fa-youtube"></i> YouTube URL:</label>
+              <div class="url-input-container">
+                <input type="url" id="youtubeUrl" placeholder="https://www.youtube.com/watch?v=..." required>
+                <button class="btn btn-primary" id="validateUrl">
+                  <i class="fas fa-check"></i> Validate
+                </button>
+              </div>
+            </div>
+
+            <div class="video-info" id="videoInfo" style="display: none;">
+              <div class="video-thumbnail">
+                <img id="videoThumb" src="" alt="Video thumbnail">
+              </div>
+              <div class="video-details">
+                <h3 id="videoTitle">Loading...</h3>
+                <p id="videoDescription">Loading description...</p>
+                <div class="video-meta">
+                  <span><i class="fas fa-clock"></i> <span id="videoDuration">0:00</span></span>
+                  <span><i class="fas fa-eye"></i> <span id="videoViews">0</span> views</span>
+                  <span><i class="fas fa-user"></i> <span id="videoUploader">Uploader</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="download-options">
+              <div class="option-group">
+                <label>Quality:</label>
+                <select id="downloadQuality">
+                  <option value="best">Best Quality (Recommended)</option>
+                  <option value="720p">720p HD</option>
+                  <option value="480p">480p SD</option>
+                  <option value="360p">360p</option>
+                </select>
+              </div>
+              <div class="option-group">
+                <label>Output Folder:</label>
+                <div class="folder-input">
+                  <input type="text" id="youtubeOutputFolder" readonly>
+                  <button class="btn btn-secondary" id="browseYoutubeFolder">
+                    <i class="fas fa-folder"></i> Browse
+                  </button>
+                </div>
+              </div>
+              <button class="btn btn-success" id="downloadYoutubeBtn">
+                <i class="fas fa-download"></i> Download Video
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Local Video Tab -->
+        <div class="tab-pane" id="local-tab">
+          <div class="local-container">
+            <div class="file-input-group">
+              <label for="videoFile"><i class="fas fa-file-video"></i> Select Video File:</label>
+              <div class="file-input-container">
+                <input type="text" id="videoFile" readonly placeholder="No file selected">
+                <button class="btn btn-primary" id="browseVideoFile">
+                  <i class="fas fa-folder-open"></i> Browse
+                </button>
+              </div>
+            </div>
+
+            <div class="preview-container">
+              <div class="video-preview">
+                <video id="videoPreview" controls width="100%">
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+              <div class="file-info">
+                <p><strong>File:</strong> <span id="fileName">-</span></p>
+                <p><strong>Size:</strong> <span id="fileSize">-</span></p>
+                <p><strong>Duration:</strong> <span id="fileDuration">-</span></p>
+                <p><strong>Resolution:</strong> <span id="fileResolution">-</span></p>
+              </div>
+            </div>
+
+            <div class="processing-options">
+              <div class="option-group">
+                <label>Number of Clips:</label>
+                <input type="number" id="clipCount" min="1" max="50" value="5">
+              </div>
+              <div class="option-group">
+                <label>Output Folder:</label>
+                <div class="folder-input">
+                  <input type="text" id="localOutputFolder" readonly>
+                  <button class="btn btn-secondary" id="browseLocalFolder">
+                    <i class="fas fa-folder"></i> Browse
+                  </button>
+                </div>
+              </div>
+              <button class="btn btn-success" id="processVideoBtn">
+                <i class="fas fa-magic"></i> Process Video
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div class="tab-pane" id="settings-tab">
+          <div class="settings-container">
+            <h2><i class="fas fa-cog"></i> Application Settings</h2>
+            
+            <div class="settings-section">
+              <h3><i class="fas fa-video"></i> Video Processing</h3>
+              <div class="setting-item">
+                <label for="defaultQuality">Default Quality:</label>
+                <select id="defaultQuality">
+                  <option value="high">High Quality</option>
+                  <option value="medium">Medium Quality</option>
+                  <option value="low">Low Quality</option>
+                </select>
+              </div>
+              <div class="setting-item">
+                <label for="autoNaming">Auto Naming Pattern:</label>
+                <input type="text" id="autoNaming" value="clip_{index}_{timestamp}" placeholder="clip_{index}_{timestamp}">
+                <small>Available variables: {index}, {timestamp}, {title}, {duration}</small>
+              </div>
+            </div>
+
+            <div class="settings-section">
+              <h3><i class="fas fa-download"></i> Download Settings</h3>
+              <div class="setting-item">
+                <label for="maxConcurrent">Max Concurrent Downloads:</label>
+                <input type="number" id="maxConcurrent" min="1" max="5" value="2">
+              </div>
+              <div class="setting-item">
+                <label for="retryAttempts">Retry Attempts:</label>
+                <input type="number" id="retryAttempts" min="0" max="10" value="3">
+              </div>
+            </div>
+
+            <div class="settings-section">
+              <h3><i class="fas fa-cog"></i> System</h3>
+              <div class="setting-item">
+                <label for="logLevel">Log Level:</label>
+                <select id="logLevel">
+                  <option value="debug">Debug</option>
+                  <option value="info" selected>Info</option>
+                  <option value="warn">Warning</option>
+                  <option value="error">Error</option>
+                </select>
+              </div>
+              <div class="setting-item">
+                <button class="btn btn-primary" id="saveSettings">
+                  <i class="fas fa-save"></i> Save Settings
+                </button>
+                <button class="btn btn-secondary" id="resetSettings">
+                  <i class="fas fa-redo"></i> Reset to Default
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-content">
+        <div class="copyright">
+          &copy; 2026 VideoClipper Pro. All rights reserved.
+        </div>
+        <div class="version">
+          v<span id="appVersion">1.0.0</span> | 
+          <a href="#" id="checkUpdates">Check for Updates</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/youtube-tab.js"></script>
+  <script src="../js/local-tab.js"></script>
+  <script src="../js/settings-tab.js"></script>
+</body>
+</html>
